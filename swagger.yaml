@@ -1,0 +1,260 @@
+openapi: 3.0.0
+info:
+  title: API Documentation (Product, Category, User)
+  description: Tài liệu API cho dự án Node.js Express Mongoose
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local server
+
+components:
+  schemas:
+    ProductInput:
+      type: object
+      properties:
+        name:
+          type: string
+        price:
+          type: number
+        quantity:
+          type: number
+        description:
+          type: string
+        category:
+          type: string
+          description: ID của danh mục (ObjectId)
+    ProductUpdate:
+      type: object
+      properties:
+        id:
+          type: string
+          required: true
+        name:
+          type: string
+        price:
+          type: number
+    
+    # --- MODEL CATEGORY ---
+    CategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+    CategoryUpdate:
+      type: object
+      properties:
+        id:
+          type: string
+          required: true
+        name:
+          type: string
+          
+    # --- MODEL USER ---
+    UserInput:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+
+paths:
+  # ==========================================
+  # GROUP 1: PRODUCTS (Dựa trên productRoutes.js)
+  # ==========================================
+  /products/all:
+    get:
+      tags: [Products]
+      summary: 1. Lấy tất cả sản phẩm
+      responses:
+        200:
+          description: Thành công
+
+  /products/add:
+    post:
+      tags: [Products]
+      summary: 2. Thêm sản phẩm mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        200:
+          description: Thêm thành công
+
+  /products/update:
+    put:
+      tags: [Products]
+      summary: 3. Cập nhật sản phẩm (Gửi ID trong Body)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdate'
+      responses:
+        200:
+          description: Cập nhật thành công
+
+  /products/delete:
+    delete:
+      tags: [Products]
+      summary: 4. Xóa sản phẩm (Dùng Query Params)
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+          description: ID sản phẩm cần xóa
+      responses:
+        200:
+          description: Xóa thành công
+
+  /products/cau1:
+    get:
+      tags: [Products]
+      summary: 5. Lọc sản phẩm giá > 50,000 (Mẫu câu query)
+      responses:
+        200:
+          description: Thành công
+
+  # ==========================================
+  # GROUP 2: CATEGORIES (Dựa trên categoryRoutes.js)
+  # ==========================================
+  /categories/all:
+    get:
+      tags: [Categories]
+      summary: 6. Lấy danh sách danh mục (Cần bổ sung code)
+      responses:
+        200:
+          description: Thành công
+
+  /categories/detail/{id}:
+    get:
+      tags: [Categories]
+      summary: 7. Xem chi tiết danh mục (Cần bổ sung code)
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: Thành công
+
+  /categories/add:
+    post:
+      tags: [Categories]
+      summary: 8. Thêm danh mục mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+      responses:
+        200:
+          description: Thành công
+
+  /categories/update:
+    put:
+      tags: [Categories]
+      summary: 9. Cập nhật danh mục
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryUpdate'
+      responses:
+        200:
+          description: Thành công
+
+  /categories/delete:
+    delete:
+      tags: [Categories]
+      summary: 10. Xóa danh mục
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: Thành công
+
+  # ==========================================
+  # GROUP 3: USERS (Mô phỏng CRUD cho User)
+  # ==========================================
+  /users/all:
+    get:
+      tags: [Users]
+      summary: 11. Lấy danh sách Users
+      responses:
+        200:
+          description: Thành công
+
+  /users/{id}:
+    get:
+      tags: [Users]
+      summary: 12. Xem chi tiết User
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: Thành công
+
+  /users/add:
+    post:
+      tags: [Users]
+      summary: 13. Tạo User mới
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        200:
+          description: Thành công
+
+  /users/update:
+    put:
+      tags: [Users]
+      summary: 14. Cập nhật User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        200:
+          description: Thành công
+
+  /users/delete:
+    delete:
+      tags: [Users]
+      summary: 15. Xóa User
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: Thành công
